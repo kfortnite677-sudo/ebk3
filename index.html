@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBK Tweaking Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050506;--ink:#f3f2f8;--mute:#9a98ab;--dim:#65637a;--line:rgba(255,255,255,.07);--acc:#a79bff;--acc2:#7f6ff0;--good:#4ade9c;--warn:#fbab5e;--bad:#f4577a;
+--sans:"Plus Jakarta Sans","Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+--w1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 46'%3E%3Cpath d='M0 23Q35 3 70 23T140 23V46H0Z'/%3E%3C/svg%3E");--w2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 38'%3E%3Cpath d='M0 19Q50 36 100 19T200 19V38H0Z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#050507;color:var(--ink);font-family:var(--sans);font-weight:450;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgba(90,169,255,.11),transparent 70%),radial-gradient(35% 35% at 80% 18%,rgba(155,140,255,.16),transparent 70%),radial-gradient(40% 40% at 60% 92%,rgba(74,222,156,.09),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,3%,0) rotate(8deg) scale(1.08)}}
+.win{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column;opacity:0;transform:scale(.985);transition:opacity .9s ease .1s,transform 1.1s cubic-bezier(.2,.7,.2,1) .1s}
+body.ready .win{opacity:1;transform:none}
+.body{flex:1;min-height:0;display:flex}
+aside{width:224px;flex:none;display:flex;flex-direction:column;background:rgba(255,255,255,.02);border-right:1px solid var(--line);min-height:0;backdrop-filter:blur(10px)}
+.brand{padding:28px 24px 20px}
+.brand b{display:block;font:800 30px/1 var(--sans);letter-spacing:.2em;background:linear-gradient(180deg,#fff,#a9a5c9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand span{display:block;margin-top:10px;font-size:9.5px;font-weight:600;letter-spacing:.32em;color:var(--mute);text-transform:uppercase}
+nav{flex:1;min-height:0;overflow-y:auto;padding:8px 12px 18px;display:flex;flex-direction:column;gap:3px}
+nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;font-size:13.5px;font-weight:500;color:var(--mute);transition:background .25s,color .25s,transform .25s;position:relative}
+nav button svg{width:18px;height:18px;flex:none;opacity:.8;transition:color .25s,opacity .25s}
+nav button:hover{background:rgba(255,255,255,.05);color:var(--ink);transform:translateX(3px)}
+nav button[aria-current="page"]{background:linear-gradient(90deg,rgba(167,155,255,.16),rgba(167,155,255,.02));color:var(--ink);font-weight:650}
+nav button[aria-current="page"] svg{color:var(--acc);opacity:1}
+nav button[aria-current="page"]::before{content:"";position:absolute;left:-12px;top:20%;bottom:20%;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(var(--acc),var(--acc2));box-shadow:0 0 14px var(--acc2)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{flex:1;min-width:0;min-height:0;overflow-y:auto;padding:34px 40px 44px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:10px;border:3px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2);background-clip:padding-box;border:3px solid transparent}::-webkit-scrollbar-track{background:transparent}
+main>*{animation:fin .6s cubic-bezier(.2,.7,.2,1) both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{display:block;width:fit-content;font:750 36px/1.1 var(--sans);letter-spacing:-.035em;margin:0 0 10px;padding-bottom:4px;background:linear-gradient(90deg,#fff,#cfc8ff,#b4f5da,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fin .6s cubic-bezier(.2,.7,.2,1) both,flow 12s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.sub{color:var(--mute);font-size:14px;margin:0 0 30px;max-width:62ch;line-height:1.6}
+h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:34px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.cards.q{grid-template-columns:repeat(3,1fr)}
+.card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:16px 18px 30px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.012));cursor:pointer;animation:fin .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*22ms);transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s,box-shadow .3s}
+.card>*{position:relative;z-index:1}
+.card::before,.card::after{content:"";position:absolute;left:0;right:0;bottom:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,var(--wc,var(--acc)),transparent 90%);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;transition:opacity .5s}
+.card::before{height:46px;opacity:.13;-webkit-mask-image:var(--w1);mask-image:var(--w1);-webkit-mask-size:140px 46px;mask-size:140px 46px;animation:wv1 9s linear infinite}
+.card::after{height:38px;opacity:.09;-webkit-mask-image:var(--w2);mask-image:var(--w2);-webkit-mask-size:200px 38px;mask-size:200px 38px;animation:wv2 14s linear infinite reverse}
+.card.on::before{opacity:.36;animation-duration:4.5s}.card.on::after{opacity:.24;animation-duration:7s}
+.card:hover::before{opacity:.28}.card:hover::after{opacity:.18}
+@keyframes wv1{to{-webkit-mask-position:140px 0;mask-position:140px 0}}
+@keyframes wv2{to{-webkit-mask-position:200px 0;mask-position:200px 0}}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.card.on{border-color:rgba(167,155,255,.4);background:linear-gradient(145deg,rgba(167,155,255,.13),rgba(127,111,240,.03));box-shadow:0 0 0 1px rgba(167,155,255,.08),0 10px 30px rgba(127,111,240,.14)}
+.card.st{cursor:default}.card.st:hover{transform:none;box-shadow:none}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px;margin-bottom:6px}
+.ctr{display:flex;align-items:center;gap:14px}
+.card b{font-size:14.5px;font-weight:650;letter-spacing:-.005em;line-height:1.35}
+.card p{margin:0;font-size:12.5px;line-height:1.55;color:var(--mute)}
+.card code{font:11px/1.4 Consolas,monospace;color:var(--acc);opacity:.85;word-break:break-all;margin-top:2px}
+.tag{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:20px;padding:4px 10px;white-space:nowrap;background:rgba(255,255,255,.06);color:var(--mute)}
+.tag.good{color:var(--good);background:rgba(74,222,156,.1)}.tag.warn{color:var(--warn);background:rgba(251,171,94,.1)}.tag.bad{color:var(--bad);background:rgba(244,87,122,.1)}
+.rk{display:flex;align-items:center;gap:8px}
+.rx{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.rx small{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.rx span{font-size:11px;font-weight:700;color:var(--wc)}
+.rb{display:flex;align-items:flex-end;gap:2px;height:14px}
+.rb i{width:4px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .4s,box-shadow .4s}
+.rb i:nth-child(1){height:5px}.rb i:nth-child(2){height:7px}.rb i:nth-child(3){height:9px}.rb i:nth-child(4){height:11px}.rb i:nth-child(5){height:14px}
+.rb i.f{background:var(--wc);box-shadow:0 0 8px var(--wc)}
+.sw{all:unset;cursor:pointer;width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);position:relative;flex:none;transition:background .3s,box-shadow .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfcddb;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s}
+.sw[aria-checked="true"]{background:linear-gradient(135deg,#a595ff,#6f5fe0);box-shadow:0 0 18px rgba(127,111,240,.55)}
+.sw[aria-checked="true"]::after{transform:translateX(20px);background:#fff}
+.card.act .ai{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:var(--acc);background:rgba(167,155,255,.1)}.card.act .ai svg{width:18px;height:18px}.card.act:active{transform:scale(.99)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 28px;background:rgba(0,0,0,.35);border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);letter-spacing:.02em;backdrop-filter:blur(10px)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;padding:9px 18px;border:1px solid rgba(255,255,255,.12);border-radius:11px;font-size:13px;font-weight:650;letter-spacing:.01em;color:var(--ink);transition:transform .25s,background .25s,box-shadow .25s,border-color .25s}
+.btn:hover:not([disabled]){background:rgba(255,255,255,.06);transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.btn:active:not([disabled]){transform:none}
+.pri{background:linear-gradient(135deg,#b3a6ff,#7f6ff0);color:#0b0818;border-color:transparent}
+.pri:hover:not([disabled]){background:linear-gradient(135deg,#c0b5ff,#8a7bf5);box-shadow:0 8px 26px rgba(139,124,246,.45)}
+.btn[disabled]{opacity:.35;cursor:default}
+.big{font-size:46px;font-weight:300;letter-spacing:-.03em}
+.prog{height:6px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;margin:14px 0}.prog i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4ade9c,#8ef0c4);transition:width .2s}
+.acts.m{margin:26px 0 0}
+#intro{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;cursor:pointer;background:radial-gradient(900px 520px at 50% 45%,#130f26,#030305 72%);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+#intro.out{opacity:0;transform:scale(1.06);filter:blur(10px);pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro .mk{position:relative;text-align:center}
+#intro .wm{display:flex;justify-content:center;gap:.12em;font:800 clamp(64px,13vw,124px)/1 var(--sans);letter-spacing:.04em}
+#intro .wm span{display:inline-block;opacity:0;transform:translateY(26px) scale(.9);filter:blur(14px);background:linear-gradient(180deg,#fff 25%,#a79bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:lt 1.3s cubic-bezier(.16,1,.3,1) forwards}
+#intro .wm span:nth-child(1){animation-delay:.35s}#intro .wm span:nth-child(2){animation-delay:.5s}#intro .wm span:nth-child(3){animation-delay:.65s}
+@keyframes lt{to{opacity:1;transform:none;filter:blur(0)}}
+#intro .sb{margin-top:22px;font:650 12.5px var(--sans);letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:#aaa8c2;opacity:0;animation:sbin 1.2s ease 1.3s forwards}
+@keyframes sbin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#intro .bar{width:min(60vw,240px);height:3px;margin:30px auto 0;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;opacity:0;animation:sbin .8s ease 1.5s forwards}
+#intro .bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#5aa9ff,#9b8cff,#4ade9c);animation:fill 2.6s cubic-bezier(.5,.1,.2,1) 1.6s forwards}
+@keyframes fill{to{width:100%}}
+#skipt{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:12px;color:#6b6b80}
+#skipb{position:absolute;top:18px;right:18px;cursor:pointer;padding:8px 14px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.05);color:#cfcfda;font:600 13px var(--sans);backdrop-filter:blur(6px);transition:background .2s,color .2s,transform .2s}
+#skipb:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateY(-1px)}
+#skipb kbd{margin-left:8px;padding:1px 6px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font:11px var(--sans);color:#9a9aa8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.win{opacity:1;transform:none}}
+@media(max-width:900px){.cards.q{grid-template-columns:1fr}}
+@media(max-width:760px){.body{flex-direction:column}aside{width:auto;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}nav{flex-direction:row;overflow-x:auto;overflow-y:hidden}nav button{white-space:nowrap}main{padding:22px 18px}}
+</style></head><body><div id="intro"><canvas id="ic"></canvas><div class="mk"><div class="wm"><span>E</span><span>B</span><span>K</span></div><div class="sb">Tweaking Software</div><div class="bar"><i></i></div></div><button id="skipb" type="button">Skip <kbd>Space</kbd></button><div id="skipt">Press Space or click anywhere to skip</div></div>
+<div class="win">
+<div class="body"><aside><div class="brand"><b>EBK</b><span>Tweaking Software</span></div><nav id="nav" aria-label="Sections"></nav></aside><main id="main"></main></div>
+<div class="foot"><span id="count">No changes pending</span><div class="acts"><button class="btn" id="rp">Create restore point</button><button class="btn pri" id="apply" disabled>Apply changes</button></div></div>
+</div>
+<script>
+
+var I={overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+perf:'<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/>',
+reg:'<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/>',
+cpu:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/>',
+input:'<rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 3v6M6.5 9h11"/>',
+priv:'<path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.8 7.5 9.5 4.3-1.7 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/>',
+start:'<path d="M12 3v8.5"/><path d="M7 6.4a7.5 7.5 0 1 0 10 0"/>',
+net:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.7 5.2 3.7 8.5s-1.2 6.1-3.7 8.5C9.5 18.1 8.3 15.3 8.3 12S9.5 5.9 12 3.5z"/>',
+clean:'<path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6L4.5 10.8 10.2 9z"/><path d="M18.5 3.5v3M17 5h3"/>',
+restore:'<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l2.5 1.5"/>'};
+function ic(n){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+I[n]+'</svg>'}
+var PI={"Overview":"overview","Performance":"perf","Registry":"reg","CPU and Boot":"cpu","Input latency":"input","Privacy":"priv","Startup apps":"start","Network":"net","Temp cleaner":"clean"};
+var pages=["Overview","Performance","Registry","CPU and Boot","Input latency","Privacy","Startup apps","Network","Temp cleaner"];
+var T={"Input latency":[["Turn off mouse acceleration","MouseSpeed, MouseThreshold1 and MouseThreshold2 set to 0 for 1:1 movement",0,"Mouse","good"],["Flat pointer curve","SmoothMouseXCurve and SmoothMouseYCurve set to a linear table",0,"Mouse","warn"],["Turn off Enhance pointer precision","Same as unticking it in Mouse settings",0,"Mouse","good"],["Bigger mouse input queue","MouseDataQueueSize set to 0x14 (20)",0,"Mouse","warn"],["Turn off pointer trails and shadow","Fewer effects drawn on every move",1,"Mouse","good"],["Fastest key repeat rate","KeyboardSpeed set to 31",0,"Keyboard","good"],["Shortest key repeat delay","KeyboardDelay set to 0",0,"Keyboard","good"],["Bigger keyboard input queue","KeyboardDataQueueSize set to 0x64 (100)",0,"Keyboard","warn"],["Turn off Sticky Keys popup","StickyKeys Flags set to 506",0,"Keyboard","good"],["Turn off Filter Keys popup","FilterKeys Flags set to 122",0,"Keyboard","good"],["Turn off USB selective suspend","Stops Windows from sleeping your USB mouse and keyboard",0,"USB","good"],["Keep HID devices awake","EnhancedPowerManagementEnabled set to 0x0 on input devices",0,"USB","warn"],["Turn off Bluetooth power saving","Keeps wireless mice and keyboards from dozing off",0,"Bluetooth","good"],["High priority for the input handler","csrss.exe CpuPriorityClass set to 0x3",0,"Priority","warn"],["Turn off fullscreen optimizations","Lets games take direct control of the display",0,"Gaming","good"],["Request 0.5 ms timer resolution","GlobalTimerResolutionRequests set to 0x1",0,"Timer","warn"],["Turn off CPU idle states","Lowest input delay, but more heat and power use",0,"CPU","bad"]],"CPU and Boot":[["Limit logical processors (Hyper-Threading)","Fully turning off Hyper-Threading is a BIOS setting. EBK can cap logical processors with numproc.",0,"Hyper-Threading","warn"],["Use all CPU cores at boot","bcdedit numproc set to your core count",0,"Boot","good"],["Turn off core parking","CPMinCores set to 0x64 so no cores sleep",0,"CPU","good"],["Max processor state 100%","PROCTHROTTLEMAX set to 0x64",1,"CPU","good"],["Turn off power throttling","PowerThrottlingOff set to 0x1",0,"CPU","good"],["Turn off dynamic tick","bcdedit disabledynamictick yes",0,"Timer","warn"],["Don't use platform clock","bcdedit useplatformclock false",0,"Timer","good"],["Set boot menu timeout to 3 seconds","bcdedit timeout 3",0,"Boot","good"],["Skip boot animation","bcdedit bootux disabled",0,"Boot","good"],["Turn off hibernation","powercfg /h off frees space equal to your RAM",0,"Boot","warn"],["Turn off memory compression","Disable-MMAgent -MemoryCompression",0,"Memory","warn"],["Turn off Spectre and Meltdown patches","FeatureSettingsOverride set to 0x3. Faster, but less secure.",0,"Security","bad"]],
+Performance:[["High performance power plan","Stops your CPU from slowing down to save power.",0,"Power","good"],["Turn off animations","Windows feels snappier, especially on older PCs.",1,"Visuals","good"],["Turn off transparency effects","Frees up GPU resources.",0,"Visuals","good"],["Enable Game Mode","Prioritizes games over background tasks.",1,"Gaming","good"],["Turn off Xbox Game Bar","Removes an overlay that runs in the background.",0,"Gaming","good"],["Use fast startup","Boots quicker by saving a hibernation file.",1,"Boot","warn"],["Disable SysMain (Superfetch)","Can cut disk use, but may slow app launches on HDDs.",0,"Services","warn"]],
+Registry:[["Prioritize foreground apps","Win32PrioritySeparation set to 0x26",0,"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl","good"],["Max system responsiveness","SystemResponsiveness set to 0x0",0,"HKLM\\...\\Multimedia\\SystemProfile","good"],["Instant TCP acknowledgments","TcpAckFrequency set to 0x1",0,"HKLM\\...\\Tcpip\\Parameters\\Interfaces","warn"],["Turn off TCP delay","TCPNoDelay set to 0x1",0,"HKLM\\...\\Tcpip\\Parameters\\Interfaces","warn"],["Close hung apps faster","HungAppTimeout set to 0x1388 (5 seconds)",0,"HKCU\\Control Panel\\Desktop","good"],["End unresponsive tasks automatically","AutoEndTasks set to 0x1",0,"HKCU\\Control Panel\\Desktop","good"],["Shorter app kill timeout","WaitToKillAppTimeout set to 0x1388",0,"HKCU\\Control Panel\\Desktop","good"],["Faster hover previews","MouseHoverTime set to 0xA (10 ms)",0,"HKCU\\Control Panel\\Mouse","good"],["Faster taskbar previews","ExtendedUIHoverTime set to 0x1",0,"HKCU\\...\\Explorer\\Advanced","good"],["Turn off Game DVR","AppCaptureEnabled set to 0x0",1,"HKCU\\...\\GameDVR","good"],["Turn off lock screen","NoLockScreen set to 0x1",0,"HKLM\\...\\Policies\\Microsoft\\Windows\\Personalization","good"],["Turn off Cortana","AllowCortana set to 0x0",0,"HKLM\\...\\Windows Search","good"],["Keep kernel in RAM","DisablePagingExecutive set to 0x1",0,"HKLM\\...\\Memory Management","warn"],["Large system cache","LargeSystemCache set to 0x1",0,"HKLM\\...\\Memory Management","warn"],["Turn off Memory Integrity (HVCI)","Enabled set to 0x0. Lowers security for more FPS.",0,"HKLM\\...\\DeviceGuard\\...\\HypervisorEnforcedCodeIntegrity","bad"],["Turn off Windows Defender","DisableAntiSpyware set to 0x1",0,"HKLM\\...\\Policies\\Microsoft\\Windows Defender","bad"],["Faster menu response","MenuShowDelay set to 0",0,"HKCU\\Control Panel\\Desktop","good"],["Faster shutdown","WaitToKillServiceTimeout set to 2000",0,"HKLM\\SYSTEM\\CurrentControlSet\\Control","good"],["Show file extensions","HideFileExt set to 0",1,"HKCU\\...\\Explorer\\Advanced","good"],["Turn off Aero Shake","DisallowShaking set to 1",0,"HKCU\\...\\Explorer\\Advanced","good"],["Turn off network throttling","NetworkThrottlingIndex set to ffffffff",0,"HKLM\\...\\Multimedia\\SystemProfile","warn"],["Max GPU priority for games","GPU Priority set to 8",0,"HKLM\\...\\Tasks\\Games","warn"],["Turn off Windows Error Reporting","Disabled set to 1",0,"HKLM\\...\\Windows Error Reporting","bad"]],
+Privacy:[["Stop sending diagnostic data","Limits what Windows reports to Microsoft.",0,"Telemetry","good"],["Turn off advertising ID","Apps can't use your ad profile.",1,"Ads","good"],["Turn off activity history","Stops tracking apps and files you open.",0,"Tracking","good"],["Turn off location tracking","Apps can't read your location.",0,"Location","good"],["Turn off Bing in Start search","Search stays on your PC.",0,"Search","good"]],
+Network:[["Flush DNS cache on apply","Clears stale lookups.",0,"DNS","good"],["Turn off Nagle's algorithm","Lowers latency in online games.",0,"Latency","warn"],["Use Cloudflare DNS (1.1.1.1)","Often faster than your ISP's DNS.",0,"DNS","good"],["Turn off Windows Update delivery sharing","Stops uploading updates to other PCs.",1,"Bandwidth","good"]]};
+var SU=[["Discord","Chat app",1,"High"],["Steam Client","Game launcher",1,"High"],["Spotify","Music",1,"Medium"],["OneDrive","Cloud sync",1,"Medium"],["Microsoft Teams","Meetings",0,"High"],["Adobe Updater","Updates",1,"Low"],["Realtek Audio","Sound driver",1,"Low"]];
+var TC=[["Windows temp files","C:\\Windows\\Temp",1.4],["User temp files","%TEMP%",2.1],["Browser cache","Chrome, Edge, Firefox",3.8],["Windows Update leftovers","SoftwareDistribution",1.9],["Thumbnail cache","Explorer previews",0.3],["Recycle Bin","All drives",0.9],["Crash dumps","Memory.dmp, minidumps",0.6]];
+
+
+var TS=TC.map(function(){return 1});
+var cur="Overview",nav=document.getElementById("nav"),main=document.getElementById("main"),snap={};
+var RK={good:["Low",1],warn:["Medium",3],bad:["High",5]},CL={good:"#4ade9c",warn:"#fbab5e",bad:"#f4577a"};
+function snapshot(){var o={};Object.keys(T).forEach(function(k){T[k].forEach(function(t,i){o[k+i]=t[2]})});SU.forEach(function(s,i){o["SU"+i]=s[2]});return o}
+function rk(cls,word){var r=RK[cls],b="";for(var q=0;q<5;q++)b+='<i'+(q<r[1]?' class="f"':'')+'></i>';return'<div class="rk" title="'+word+': '+r[0]+'"><div class="rx"><small>'+word+'</small><span>'+r[0]+'</span></div><div class="rb">'+b+'</div></div>'}
+function card(t,i,k){var su=k=="SU",reg=k=="Registry",tag=reg?t[3].split("\\")[0]:t[3];
+return'<div class="card'+(t[2]?' on':'')+'" style="--i:'+Math.min(i,24)+';--wc:'+CL[t[4]]+'"><div class="ct"><span class="tag">'+tag+'</span><div class="ctr">'+rk(t[4],su?"Impact":"Risk")+'<button class="sw" role="switch" data-k="'+k+'" data-i="'+i+'" aria-checked="'+(t[2]?"true":"false")+'" aria-label="'+t[0]+'"></button></div></div><b>'+t[0]+'</b><p>'+t[1]+'</p>'+(reg?'<code>'+t[3]+'</code>':'')+'</div>'}
+function stat(t,d,tag,cls,i){return'<div class="card st" style="--i:'+i+';--wc:'+CL[cls]+'"><div class="ct"><span class="tag '+cls+'">'+tag+'</span></div><b>'+t+'</b><p>'+d+'</p></div>'}
+function act(id,icon,t,d,i){return'<div class="card act" data-a="'+id+'" style="--i:'+i+'"><div class="ct"><span class="ai">'+ic(icon)+'</span><span class="tag" id="at-'+id+'">Run</span></div><b>'+t+'</b><p id="ap-'+id+'">'+d+'</p></div>'}
+var SIM={flush_dns:"DNS cache flushed (preview)",clean_temp:"Freed 2.4 GB of temp files (preview)",restore_point:"Restore point created (preview)"},AN={dns:"flush_dns",temp:"clean_temp",rp:"restore_point"};
+function callApi(name,cb){var a=window.pywebview&&window.pywebview.api;if(a&&typeof a[name]=="function"){a[name]().then(cb).catch(function(e){cb({ok:false,msg:String(e)})})}else setTimeout(function(){cb({ok:true,msg:SIM[name]})},1200)}
+function runAct(card){if(card.dataset.busy)return;var id=card.dataset.a,tg=document.getElementById("at-"+id),p=document.getElementById("ap-"+id);card.dataset.busy=1;card.classList.add("on");tg.className="tag warn";tg.textContent="Running";
+callApi(AN[id],function(r){tg.className="tag "+(r.ok?"good":"bad");tg.textContent=r.ok?"Done":"Failed";p.textContent=r.msg;card.classList.remove("on");setTimeout(function(){delete card.dataset.busy;tg.className="tag";tg.textContent="Run"},3500)})}
+function render(p){cur=p;
+nav.innerHTML=pages.map(function(x){return'<button data-p="'+x+'"'+(x==p?' aria-current="page"':'')+'>'+ic(PI[x])+'<span>'+x+'</span></button>'}).join("");
+var h="",desc={"Input latency":"Cut mouse, keyboard and USB delay for snappier input.","CPU and Boot":"Processor, timer and boot settings. Most need a restart.",Performance:"Make Windows respond faster.",Registry:"Edits to the Windows registry. Create a restore point first.",Privacy:"Control what Windows and apps collect.",Network:"Cut lag and speed up connections."};
+if(p=="Overview"){h='<h1>Overview</h1><p class="sub">Your machine at a glance, with one-click tools below.</p><h2>Quick actions</h2><div class="cards q">'+act("temp","clean","Clean temp files","Clears Windows and user temp folders. Files in use are skipped.",0)+act("dns","net","Flush DNS cache","Clears stale lookups so sites resolve fresh.",1)+act("rp","restore","Create restore point","A safety net you can roll back to before tweaking.",2)+'</div><h2>Health check</h2><div class="cards">'+stat("Temp files","8.2 GB can be removed","Needs cleaning","bad",0)+stat("Startup apps","6 apps launch when Windows starts","Could be better","warn",1)+stat("Power plan","Balanced","Not optimal","warn",2)+stat("Last restore point","Today, 9:41 AM","Protected","good",3)+'</div>'}
+else if(T[p]){h='<h1>'+p+'</h1><p class="sub">'+desc[p]+'</p><div class="cards">'+T[p].map(function(t,i){return card(t,i,p)}).join("")+'</div>'}
+else if(p=="Startup apps"){h='<h1>Startup apps</h1><p class="sub">Turn off apps you don\'t need at boot. Impact shows how much they slow startup.</p><div class="cards">'+SU.map(function(s,i){return card([s[0],s[1],s[2],"Startup",({High:"bad",Medium:"warn",Low:"good"})[s[3]]],i,"SU")}).join("")+'</div>'}
+else{h='<h1>Temp cleaner</h1><p class="sub">Pick what to delete. Files in use are skipped.</p><div class="big" id="tot"></div><div class="prog"><i id="pb"></i></div><div id="status" class="sub" style="margin-bottom:22px">Ready to clean.</div><div class="cards">'+TC.map(function(c,i){var tg=c[2]>2?"bad":c[2]>1?"warn":"good";return'<div class="card'+(TS[i]?' on':'')+'" style="--i:'+i+';--wc:'+CL[tg]+'"><div class="ct"><span class="tag '+tg+'">'+c[2].toFixed(1)+' GB</span><button class="sw tsw" role="switch" data-c="'+i+'" aria-checked="'+(TS[i]?"true":"false")+'" aria-label="'+c[0]+'"></button></div><b>'+c[0]+'</b><p>'+c[1]+'</p></div>'}).join("")+'</div><div class="acts m"><button class="btn" id="scan">Rescan</button><button class="btn pri" id="clean">Delete selected</button></div>'}
+main.innerHTML=h;main.scrollTop=0;if(p=="Temp cleaner")tot()}
+function tot(){var s=0;TC.forEach(function(c,i){if(TS[i])s+=c[2]});document.getElementById("tot").textContent=s.toFixed(1)+" GB selected"}
+function pend(){var n=0,now=snapshot();Object.keys(now).forEach(function(k){if(now[k]!==snap[k])n++});
+document.getElementById("count").textContent=n?n+(n==1?" change pending":" changes pending"):"No changes pending";document.getElementById("apply").disabled=!n}
+function flip(s){var v=s.getAttribute("aria-checked")!="true";s.setAttribute("aria-checked",v?"true":"false");s.closest(".card").classList.toggle("on",v);
+if(s.classList.contains("tsw")){TS[+s.dataset.c]=v?1:0;tot();return}
+var k=s.dataset.k,i=+s.dataset.i;if(k=="SU")SU[i][2]=v?1:0;else T[k][i][2]=v?1:0;pend()}
+document.addEventListener("click",function(e){
+var cd=e.target.closest(".card");if(cd){if(cd.dataset.a){runAct(cd);return}var s=cd.querySelector(".sw");if(s)flip(s);return}
+var b=e.target.closest("button");if(!b)return;
+if(b.parentNode==nav){render(b.dataset.p);return}
+if(b.id=="clean"){var st=document.getElementById("status"),pb=document.getElementById("pb"),w=0;b.disabled=true;st.textContent="Deleting...";var iv=setInterval(function(){w+=8;pb.style.width=Math.min(w,100)+"%";if(w>=100){clearInterval(iv);st.textContent="Done. Space freed.";b.disabled=false}},120)}
+if(b.id=="scan"){document.getElementById("status").textContent="Scan complete.";document.getElementById("pb").style.width="0"}
+if(b.id=="rp"){if(b.dataset.busy)return;b.dataset.busy=1;b.textContent="Creating...";callApi("restore_point",function(r){b.textContent=r.ok?"Restore point created":"Not created";b.title=r.msg;setTimeout(function(){b.textContent="Create restore point";delete b.dataset.busy},2500)})}
+if(b.id=="apply"){document.getElementById("count").textContent="Changes applied (preview only)";snap=snapshot();b.disabled=true}});
+snap=snapshot();
+var readyDone=false;function ready(){if(readyDone)return;readyDone=true;document.body.classList.add("ready");render(cur)}
+(function(){var cv=document.getElementById("ic");if(!cv)return;var ctx=cv.getContext("2d"),w=0,h=0,dpr=Math.min(window.devicePixelRatio||1,2),t0=performance.now();
+function size(){w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}size();window.addEventListener("resize",size);
+var L=[{c:"155,140,255",a:.6,f:.006,s:.6,y:.5},{c:"90,169,255",a:.5,f:.008,s:-.45,y:.52},{c:"74,222,156",a:.45,f:.005,s:.35,y:.48},{c:"155,140,255",a:.35,f:.011,s:-.8,y:.54},{c:"74,222,156",a:.3,f:.007,s:.55,y:.46}];
+function frame(now){if(!cv.isConnected)return;var t=(now-t0)/1000,fade=Math.min(1,t/1.2);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation="lighter";
+L.forEach(function(l,i){var amp=h*(.07+.015*i),g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,"rgba("+l.c+",0)");g.addColorStop(.5,"rgba("+l.c+","+(l.a*fade)+")");g.addColorStop(1,"rgba("+l.c+",0)");
+for(var pass=0;pass<2;pass++){ctx.beginPath();for(var x=0;x<=w;x+=5){var env=.35+.65*Math.sin(Math.PI*x/w),y=h*l.y+(Math.sin(x*l.f+t*l.s*2)*amp+Math.sin(x*l.f*2.3-t*l.s*1.4)*amp*.45)*env;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ctx.strokeStyle=g;ctx.lineWidth=pass?1.4:7;ctx.globalAlpha=pass?1:.16;ctx.stroke()}});
+ctx.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+(function(){var el=document.getElementById("intro"),gone=false,tm;
+function key(e){if(e.code==="Space"||e.key===" "){e.preventDefault();end()}}
+function end(){if(gone)return;gone=true;clearTimeout(tm);document.removeEventListener("keydown",key);el.classList.add("out");ready();setTimeout(function(){el.remove()},1050)}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.remove();ready();return}
+document.addEventListener("keydown",key);el.addEventListener("click",end);tm=setTimeout(end,4700)})();
+setTimeout(ready,7000);
+render("Overview");
+</script></body></html>
